@@ -8,6 +8,10 @@ It retains Zathura's document-viewing architecture and plugin-based design while
 
 GWELED is designed to provide a lightweight, configurable document-viewing application with support for different document formats through external plugins.
 
+<p align="center">
+  <img src="data/org.ostara711.gweled.svg" alt="GWELED logo" width="500">
+</p>
+
 ## Features
 
 - GTK4 graphical interface.

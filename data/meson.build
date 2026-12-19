@@ -7,7 +7,7 @@ zathura_resources = gnome.compile_resources(
 )
 
 install_data('org.pwmt.zathura.xml', install_dir: dbusinterfacesdir)
-install_data('org.pwmt.zathura.svg', install_dir: join_paths(datadir, 'icons', 'hicolor', 'scalable', 'apps'))
+install_data('org.ostara711.gweled.svg', install_dir: join_paths(datadir, 'icons', 'hicolor', 'scalable', 'apps'))
 
 rsvg_convert = find_program('rsvg-convert', required: get_option('convert-icon'), native: true)
 if rsvg_convert.found()
@@ -21,7 +21,7 @@ podir = join_paths(meson.project_source_root(), 'po')
 
 desktop = i18n.merge_file(
   input: 'org.pwmt.zathura.desktop.in',
-  output: 'org.pwmt.zathura.desktop',
+  output: 'org.ostara711.gweled.desktop',
   install: true,
   install_dir: desktopdir,
   po_dir: podir,

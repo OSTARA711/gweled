@@ -220,8 +220,8 @@ static bool init_ui(zathura_t* zathura) {
   gtk_box_prepend(zathura->ui.session->gtk.box, toolbar);
 
   /* intial window icon and title */
-  girara_set_window_title(zathura->ui.session, "zathura");
-  girara_set_window_icon(zathura->ui.session, "org.pwmt.zathura");
+  girara_set_window_title(zathura->ui.session, "Gweled PDF Viewer");
+  girara_set_window_icon(zathura->ui.session, "org.ostara711.gweled");
 
   /* girara events */
   zathura->ui.session->events.buffer_changed  = cb_buffer_changed;
