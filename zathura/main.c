@@ -432,8 +432,7 @@ GIRARA_VISIBLE int main(int argc, char* argv[]) {
 
   /* a NULL application id keeps the process non-unique and skips D-Bus registration */
   g_autoptr(GtkApplication) app =
-    gtk_application_new("org.ostara711.gweled",
-                        G_APPLICATION_NON_UNIQUE | G_APPLICATION_HANDLES_OPEN);
+      gtk_application_new("org.ostara711.gweled", G_APPLICATION_NON_UNIQUE | G_APPLICATION_HANDLES_OPEN);
   g_signal_connect(app, "startup", G_CALLBACK(cb_app_startup), &ctx);
   g_signal_connect(app, "activate", G_CALLBACK(cb_app_activate), &ctx);
   g_signal_connect(app, "open", G_CALLBACK(cb_app_open), &ctx);
