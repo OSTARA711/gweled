@@ -22,6 +22,10 @@ jobs:
         with:
           repository: pwmt/girara
           path: girara
+      - name: Install clang-format
+        run: |
+          apt-get update
+          apt-get install -y clang-format
       - name: Install girara
         run: |
           mkdir girara/build

@@ -249,25 +249,28 @@ endif
 subdir('tests')
 
 # clang-format check
-clang_format = find_program('clang-format')
-git = find_program('git')
+clang_format = find_program('clang-format', required: false)
 
-tracked_c_files = run_command(
-  git,
-  'ls-files',
-  '--',
-  '*.c',
-  '*.h',
-  check: true,
-).stdout().strip().split('\n')
+if clang_format.found()
+  git = find_program('git')
 
-absolute_c_files = []
+  tracked_c_files = run_command(
+    git,
+    'ls-files',
+    '--',
+    '*.c',
+    '*.h',
+    check: true,
+  ).stdout().strip().split('\n')
 
-foreach source_file : tracked_c_files
-  absolute_c_files += join_paths(meson.project_source_root(), source_file)
-endforeach
+  absolute_c_files = []
 
-run_target(
-  'clang-format-check',
-  command: [clang_format, '--dry-run', '--Werror'] + absolute_c_files,
-)
+  foreach source_file : tracked_c_files
+    absolute_c_files += join_paths(meson.project_source_root(), source_file)
+  endforeach
+
+  run_target(
+    'clang-format-check',
+    command: [clang_format, '--dry-run', '--Werror'] + absolute_c_files,
+  )
+endif
