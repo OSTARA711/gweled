@@ -604,8 +604,8 @@ void config_load_default(zathura_t* zathura) {
   girara_setting_add(gsession, "dbus-raise-window",          &bool_value,  BOOLEAN, false, _("Raise window on certain D-Bus commands"), NULL, NULL);
   bool_value = false;
   girara_setting_add(gsession, "continuous-hist-save",       &bool_value,  BOOLEAN, false, _("Save history at each page change"), NULL, NULL);
-  girara_setting_add(gsession, "selection-clipboard",        "primary",    STRING,  false, _("The clipboard into which mouse-selected data will be written"), NULL, NULL);
-  bool_value = true;
+  girara_setting_add(gsession, "selection-clipboard",        "clipboard",  STRING,  false, _("The clipboard into which mouse-selected data will be written"), NULL, NULL);
+  bool_value = false;
   girara_setting_add(gsession, "selection-notification",     &bool_value,  BOOLEAN, false, _("Enable notification after selecting text"), NULL, NULL);
   bool_value = false;
   girara_setting_add(gsession, "selection-keep-highlight",   &bool_value,  BOOLEAN, false, _("Keep selection highlighted after mouse release"), NULL, NULL);
