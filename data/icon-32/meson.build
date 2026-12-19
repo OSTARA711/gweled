@@ -1,6 +1,6 @@
-custom_target('org.pwmt.zathura_32.png',
-  input: '../org.pwmt.zathura.svg',
-  output: 'org.pwmt.zathura.png',
+custom_target('org.ostara711.gweled_32.png',
+  input: '../org.ostara711.gweled.svg',
+  output: 'org.ostara711.gweled.png',
   command: [
     rsvg_convert,
     '-w', '32', '-h', '32',
